@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface GalleryItem {
   id: number;
@@ -13,26 +13,36 @@ interface GalleryItem {
 export default function Gallery() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isBeforeView, setIsBeforeView] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 640);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const galleryItems: GalleryItem[] = [
     {
       id: 1,
-      before: "/api/placeholder/600/400",
-      after: "/api/placeholder/600/400",
+      before: "/images/gallery/cessna-citation-before.jpg",
+      after: "/images/gallery/cessna-citation-after.jpg",
       aircraft: "Cessna Citation X",
       service: "Detailing Premium"
     },
     {
       id: 2,
-      before: "/api/placeholder/600/400",
-      after: "/api/placeholder/600/400",
+      before: "/images/gallery/gulfstream-g650-before.jpg",
+      after: "/images/gallery/gulfstream-g650-after.jpg",
       aircraft: "Gulfstream G650",
       service: "Detailing Ejecutivo"
     },
     {
       id: 3,
-      before: "/api/placeholder/600/400",
-      after: "/api/placeholder/600/400",
+      before: "/images/gallery/bombardier-global-before.jpg",
+      after: "/images/gallery/bombardier-global-after.jpg",
       aircraft: "Bombardier Global 7500",
       service: "Detailing Premium"
     }
@@ -86,23 +96,54 @@ export default function Gallery() {
                 </span>
               </div>
 
-              <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}>
-                <div style={{ textAlign: 'center' }}>
-                  <div style={{
-                    width: '16rem',
-                    height: '16rem',
-                    background: 'linear-gradient(135deg, rgba(75, 45, 131, 0.2), rgba(147, 51, 234, 0.2))',
-                    borderRadius: '1rem',
-                    margin: '0 auto 1.5rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  }}>
-                    <svg style={{ width: '8rem', height: '8rem', color: '#4B2D83' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
+              <div style={{
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                position: 'relative'
+              }}>
+                <img
+                  src={isBeforeView ? currentItem.before : currentItem.after}
+                  alt={`${currentItem.aircraft} - ${isBeforeView ? 'Antes' : 'Después'}`}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover'
+                  }}
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.style.display = 'none';
+                    const placeholder = target.nextElementSibling as HTMLElement;
+                    if (placeholder) placeholder.style.display = 'flex';
+                  }}
+                />
+                <div style={{
+                  display: 'none',
+                  position: 'absolute',
+                  inset: 0,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '2rem'
+                }}>
+                  <div style={{ textAlign: 'center' }}>
+                    <div style={{
+                      width: '16rem',
+                      height: '16rem',
+                      background: 'linear-gradient(135deg, rgba(75, 45, 131, 0.2), rgba(147, 51, 234, 0.2))',
+                      borderRadius: '1rem',
+                      margin: '0 auto 1.5rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}>
+                      <svg style={{ width: '8rem', height: '8rem', color: '#4B2D83' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                    <p style={{ color: '#C0C0C0' }}>Agregar imagen: {isBeforeView ? currentItem.before : currentItem.after}</p>
                   </div>
-                  <p style={{ color: '#C0C0C0' }}>Imagen de ejemplo - {currentItem.aircraft}</p>
                 </div>
               </div>
 
@@ -113,25 +154,49 @@ export default function Gallery() {
               />
             </div>
 
-            <div style={{ padding: '2rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+            <div style={{ padding: '1.5rem' }}>
+              <div style={{
+                display: 'flex',
+                flexDirection: isMobile ? 'column' : 'row',
+                justifyContent: 'space-between',
+                alignItems: isMobile ? 'stretch' : 'center',
+                gap: '1rem',
+                marginBottom: '1.5rem'
+              }}>
                 <div>
-                  <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#1A1A1A' }}>
+                  <h3 style={{
+                    fontSize: isMobile ? '1.25rem' : '1.5rem',
+                    fontWeight: 'bold',
+                    color: '#1A1A1A'
+                  }}>
                     {currentItem.aircraft}
                   </h3>
-                  <p style={{ color: '#4B2D83', fontWeight: '600' }}>
+                  <p style={{
+                    color: '#4B2D83',
+                    fontWeight: '600',
+                    fontSize: isMobile ? '0.875rem' : '1rem'
+                  }}>
                     {currentItem.service}
                   </p>
                 </div>
                 <button
                   onClick={() => setIsBeforeView(!isBeforeView)}
                   className="btn-primary"
+                  style={{
+                    width: isMobile ? '100%' : 'auto'
+                  }}
                 >
                   {isBeforeView ? "Ver Después" : "Ver Antes"}
                 </button>
               </div>
 
-              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+              <div style={{
+                display: 'flex',
+                gap: isMobile ? '0.5rem' : '1rem',
+                justifyContent: 'center',
+                overflowX: 'auto',
+                padding: '0.5rem 0'
+              }}>
                 {galleryItems.map((item, index) => (
                   <button
                     key={item.id}
@@ -140,21 +205,39 @@ export default function Gallery() {
                       setIsBeforeView(true);
                     }}
                     style={{
-                      width: '6rem',
-                      height: '4rem',
+                      minWidth: isMobile ? '5rem' : '6rem',
+                      width: isMobile ? '5rem' : '6rem',
+                      height: isMobile ? '3.5rem' : '4rem',
                       borderRadius: '0.5rem',
                       overflow: 'hidden',
                       transition: 'all 0.3s',
-                      outline: index === activeIndex ? '4px solid #4B2D83' : 'none',
+                      outline: index === activeIndex ? '3px solid #4B2D83' : 'none',
                       outlineOffset: '2px',
-                      transform: index === activeIndex ? 'scale(1.1)' : 'scale(1)',
+                      transform: index === activeIndex ? 'scale(1.05)' : 'scale(1)',
                       opacity: index === activeIndex ? 1 : 0.6,
                       border: 'none',
                       cursor: 'pointer',
-                      background: 'linear-gradient(135deg, rgba(75, 45, 131, 0.3), rgba(147, 51, 234, 0.3))'
+                      background: 'linear-gradient(135deg, rgba(75, 45, 131, 0.3), rgba(147, 51, 234, 0.3))',
+                      flexShrink: 0,
+                      position: 'relative'
                     }}
                   >
-                    <div style={{ width: '100%', height: '100%' }}></div>
+                    <img
+                      src={item.after}
+                      alt={`${item.aircraft} miniatura`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        position: 'absolute',
+                        inset: 0
+                      }}
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.style.display = 'none';
+                      }}
+                    />
+                    <div style={{ width: '100%', height: '100%', background: 'inherit' }}></div>
                   </button>
                 ))}
               </div>

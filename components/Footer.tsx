@@ -10,40 +10,26 @@ export default function Footer() {
           gap: '3rem',
           marginBottom: '3rem'
         }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', marginBottom: '1rem' }}>
-              <div style={{
-                width: '2.5rem',
-                height: '2.5rem',
-                backgroundColor: '#4B2D83',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginRight: '0.75rem'
-              }}>
-                <svg
-                  style={{ width: '1.5rem', height: '1.5rem', color: 'white' }}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"
-                  />
-                  <circle cx="12" cy="12" r="3" fill="currentColor" />
-                </svg>
-              </div>
-              <div>
-                <h3 style={{ fontWeight: 'bold', fontSize: '1.125rem', margin: 0 }}>Idyllic Aviation</h3>
-                <p style={{ color: '#C0C0C0', fontSize: '0.875rem', margin: 0 }}>Detailing</p>
-              </div>
-            </div>
-            <p style={{ color: '#C0C0C0', fontStyle: 'italic', fontSize: '0.875rem' }}>
-              Excellence Above the Clouds
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <img
+              src="/images/logos/logo-full.png"
+              alt="Idyllic Aviation Detailing"
+              style={{
+                height: '10rem',
+                width: 'auto',
+                maxWidth: '90%',
+                objectFit: 'contain',
+                filter: 'brightness(0) invert(1)',
+                marginBottom: '1.5rem'
+              }}
+            />
+            <p style={{
+              color: '#C0C0C0',
+              fontStyle: 'italic',
+              fontSize: '1rem',
+              marginTop: '-1rem'
+            }}>
+            
             </p>
           </div>
 
@@ -69,7 +55,7 @@ export default function Footer() {
                 </svg>
                 <span style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
                   Aeropuerto Internacional<br />
-                  Ciudad de México
+                  Cancún
                 </span>
               </li>
             </ul>
@@ -214,7 +200,7 @@ export default function Footer() {
             textAlign: 'center'
           }}>
             <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
-              © 2024 Idyllic Aviation Detailing. Todos los derechos reservados.
+              © 2025 Idyllic Aviation Detailing. Todos los derechos reservados.
             </p>
 
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>

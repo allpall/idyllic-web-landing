@@ -4,9 +4,16 @@ import { useState, useEffect } from "react";
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     setIsVisible(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   return (
@@ -48,39 +55,23 @@ export default function Hero() {
           opacity: isVisible ? 1 : 0
         }}>
           {/* Logo */}
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem' }}>
-            <div style={{
-              width: '8rem',
-              height: '8rem',
-              backgroundColor: '#4B2D83',
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              position: 'relative',
-              animation: 'pulse 2s infinite'
-            }}>
-              <svg
-                style={{ width: '5rem', height: '5rem', color: 'white', animation: 'spin 20s linear infinite' }}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 6v6l4 2"
-                />
-                <circle cx="12" cy="12" r="3" fill="currentColor" />
-              </svg>
-            </div>
+          <div style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginBottom: '3rem'
+          }}>
+            <img
+              src="/images/logos/logo.png"
+              alt="Idyllic Aviation Logo"
+              style={{
+                height: isMobile ? '8rem' : '10rem',
+                width: 'auto',
+                objectFit: 'contain',
+                filter: 'drop-shadow(0 10px 40px rgba(75, 45, 131, 0.15))',
+                animation: 'pulse 2s infinite'
+              }}
+            />
           </div>
 
           {/* Title */}
