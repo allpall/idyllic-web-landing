@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-morado-insignia: #4B2D83;
+  --color-negro-carbon: #1A1A1A;
+  --color-blanco-perla: #F8F8F8;
+  --color-plata-cromado: #C0C0C0;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--color-blanco-perla);
+  color: var(--color-negro-carbon);
+  font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+}
+
+section {
+  padding: 6rem 0 !important;
+}
+
+section:first-child {
+  padding: 0 !important;
+}
+
+.btn-primary {
+  background-color: var(--color-morado-insignia);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-morado-insignia);
+  border: 2px solid var(--color-morado-insignia);
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-morado-insignia);
+  color: white;
+}
+
+.card-premium {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  padding: 2rem;
+  transition: all 0.3s;
+}
+
+.card-premium:hover {
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  transform: scale(1.05);
+}
+
+.section-container {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .section-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  section {
+    padding: 7rem 0 !important;
+  }
+}
+
+.gradient-premium {
+  background: linear-gradient(to right, var(--color-morado-insignia), #9333ea);
+}
+
+.text-morado-insignia {
+  color: var(--color-morado-insignia);
+}
+
+.text-negro-carbon {
+  color: var(--color-negro-carbon);
+}
+
+.text-blanco-perla {
+  color: var(--color-blanco-perla);
+}
+
+.text-plata-cromado {
+  color: var(--color-plata-cromado);
+}
+
+.bg-morado-insignia {
+  background-color: var(--color-morado-insignia);
+}
+
+.bg-negro-carbon {
+  background-color: var(--color-negro-carbon);
+}
+
+.bg-blanco-perla {
+  background-color: var(--color-blanco-perla);
+}
+
+.bg-plata-cromado {
+  background-color: var(--color-plata-cromado);
+}
+
+.border-morado-insignia {
+  border-color: var(--color-morado-insignia);
+}
